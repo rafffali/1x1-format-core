@@ -1,0 +1,423 @@
+{
+  "$ref": "#/definitions/JournalDeCouple",
+  "definitions": {
+    "JournalDeCouple": {
+      "type": "object",
+      "properties": {
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "journalId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "coupleId": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "partner1Id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "partner2Id": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "anniversaryDate": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+            },
+            "createdAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "updatedAt": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "publicKeys": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "keyId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "algorithm": {
+                    "type": "string",
+                    "enum": [
+                      "ECDH-P256",
+                      "ECDH-P384",
+                      "X25519"
+                    ]
+                  },
+                  "publicKeyBase64": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "expiresAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "keyId",
+                  "algorithm",
+                  "publicKeyBase64",
+                  "createdAt"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 10,
+              "default": []
+            },
+            "schemaVersion": {
+              "type": "string",
+              "const": "1x1-format-core@1",
+              "default": "1x1-format-core@1"
+            }
+          },
+          "required": [
+            "journalId",
+            "coupleId",
+            "partner1Id",
+            "partner2Id",
+            "anniversaryDate",
+            "createdAt",
+            "updatedAt"
+          ],
+          "additionalProperties": false
+        },
+        "timeline": {
+          "type": "object",
+          "properties": {
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "enum": [
+                      "memory",
+                      "milestone",
+                      "date",
+                      "trip",
+                      "gift",
+                      "conflict_resolved",
+                      "custom"
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 10000
+                  },
+                  "occurredAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "location": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "maxLength": 200
+                      },
+                      "lat": {
+                        "type": "number",
+                        "minimum": -90,
+                        "maximum": 90
+                      },
+                      "lng": {
+                        "type": "number",
+                        "minimum": -180,
+                        "maximum": 180
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "mood": {
+                    "type": "string",
+                    "enum": [
+                      "joyful",
+                      "calm",
+                      "tender",
+                      "sad",
+                      "playful",
+                      "intimate",
+                      "reflective"
+                    ]
+                  },
+                  "tags": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "maxLength": 64
+                    },
+                    "maxItems": 20,
+                    "default": []
+                  },
+                  "attachments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "image",
+                            "audio",
+                            "video",
+                            "document"
+                          ]
+                        },
+                        "mimeType": {
+                          "type": "string"
+                        },
+                        "url": {
+                          "type": "string",
+                          "format": "uri"
+                        },
+                        "encryptedBlob": {},
+                        "size": {
+                          "type": "integer",
+                          "minimum": 0
+                        },
+                        "checksum": {
+                          "type": "string",
+                          "pattern": "^sha256:[0-9a-f]{64}$"
+                        },
+                        "createdAt": {
+                          "type": "string",
+                          "format": "date-time"
+                        }
+                      },
+                      "required": [
+                        "id",
+                        "type",
+                        "mimeType",
+                        "size",
+                        "checksum",
+                        "createdAt"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "maxItems": 10,
+                    "default": []
+                  },
+                  "authorId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "isPrivate": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "updatedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "deletedAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "id",
+                  "kind",
+                  "title",
+                  "occurredAt",
+                  "authorId",
+                  "createdAt",
+                  "updatedAt"
+                ],
+                "additionalProperties": false
+              },
+              "default": []
+            }
+          },
+          "additionalProperties": false
+        },
+        "preferences": {
+          "type": "object",
+          "properties": {
+            "theme": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 100
+                },
+                "primaryColor": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "accentColor": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "fontFamily": {
+                  "type": "string",
+                  "maxLength": 100
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "primaryColor",
+                "accentColor"
+              ],
+              "additionalProperties": false
+            },
+            "goals": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "description": {
+                    "type": "string",
+                    "maxLength": 2000
+                  },
+                  "targetDate": {
+                    "type": "string",
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                  },
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "active",
+                      "achieved",
+                      "abandoned"
+                    ],
+                    "default": "active"
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "createdAt"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 100,
+              "default": []
+            },
+            "wishList": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 200
+                  },
+                  "url": {
+                    "type": "string",
+                    "format": "uri"
+                  },
+                  "price": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "currency": {
+                    "type": "string",
+                    "minLength": 3,
+                    "maxLength": 3
+                  },
+                  "addedByPartnerId": {
+                    "type": "string",
+                    "format": "uuid"
+                  },
+                  "isFulfilled": {
+                    "type": "boolean",
+                    "default": false
+                  },
+                  "createdAt": {
+                    "type": "string",
+                    "format": "date-time"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "addedByPartnerId",
+                  "createdAt"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 500,
+              "default": []
+            },
+            "language": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 2,
+              "default": "fr"
+            },
+            "notificationsEnabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "autoBackupEnabled": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "metadata",
+        "timeline",
+        "preferences"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "$schema": "http://json-schema.org/draft-07/schema#"
+}

@@ -8,19 +8,20 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
-      "require": "./dist/index.cjs",
-      "types": "./dist/index.d.ts"
+      "require": "./dist/index.cjs"
     },
     "./schema": {
+      "types": "./dist/schema.d.ts",
       "import": "./dist/schema.js",
-      "require": "./dist/schema.cjs",
-      "types": "./dist/schema.d.ts"
+      "require": "./dist/schema.cjs"
     }
   },
   "files": ["dist", "schema.json"],
   "scripts": {
     "build": "tsup",
+    "build:schema": "tsup && node scripts/generate-schema.mjs",
     "dev": "tsup --watch",
     "typecheck": "tsc --noEmit",
     "lint": "eslint src",
