@@ -18,6 +18,9 @@
       "require": "./dist/schema.cjs"
     }
   },
+  "bin": {
+    "1x1-validate": "./dist/cli/index.mjs"
+  },
   "files": ["dist", "schema.json"],
   "scripts": {
     "build": "tsup",
