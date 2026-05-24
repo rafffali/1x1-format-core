@@ -1,21 +1,26 @@
-/**
- * 1x1-format-core validate CLI
- *
- * Usage:
- *   1x1-validate <file.json> [options]
- *
- * Options:
- *   --section <metadata|timeline|preferences>   Validate only one section
- *   --json                                       Output results as JSON
- *   --quiet                                      Suppress output; use exit code only
- */
-
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { validateJournalDeCouple, validateMetadata, validateTimeline, validatePreferences } from "../validators/index.js";
+import {
+  validateJournalDeCouple,
+  validateMetadata,
+  validateTimeline,
+  validatePreferences,
+  type ValidationResult,
+} from "../validators/index.js";
+import type {
+  JournalDeCouple,
+  JournalMetadata,
+  JournalTimeline,
+  JournalPreferences,
+} from "../schema/index.js";
 import { FORMAT_CORE_VERSION, SCHEMA_VERSION } from "../index.js";
 
 type Section = "metadata" | "timeline" | "preferences";
+type AnyValidationResult =
+  | ValidationResult<JournalDeCouple>
+  | ValidationResult<JournalMetadata>
+  | ValidationResult<JournalTimeline>
+  | ValidationResult<JournalPreferences>;
 
 interface CliOptions {
   filePath: string;
@@ -35,9 +40,10 @@ function parseArgs(argv: string[]): CliOptions {
     } else if (arg === "--quiet") {
       opts.quiet = true;
     } else if (arg === "--section") {
-      const next = args[++i];
-      if (!next || !["metadata", "timeline", "preferences"].includes(next)) {
-        stderr(`Invalid --section value: "${next}". Must be one of: metadata, timeline, preferences`);
+      i++;
+      const next = args[i];
+      if (next === undefined || !["metadata", "timeline", "preferences"].includes(next)) {
+        process.stderr.write(`Invalid --section value: "${next ?? ""}". Must be one of: metadata, timeline, preferences\n`);
         process.exit(2);
       }
       opts.section = next as Section;
@@ -47,13 +53,13 @@ function parseArgs(argv: string[]): CliOptions {
     } else if (arg === "--version" || arg === "-v") {
       console.log(`1x1-format-core v${FORMAT_CORE_VERSION} (schema: ${SCHEMA_VERSION})`);
       process.exit(0);
-    } else if (!arg.startsWith("--")) {
+    } else if (arg !== undefined && !arg.startsWith("--")) {
       opts.filePath = arg;
     }
   }
 
   if (!opts.filePath) {
-    stderr("Error: missing <file.json> argument.");
+    process.stderr.write("Error: missing <file.json> argument.\n");
     printHelp();
     process.exit(2);
   }
@@ -98,10 +104,6 @@ EXAMPLES
 `.trim());
 }
 
-function stderr(msg: string): void {
-  process.stderr.write(msg + "\n");
-}
-
 function loadJson(filePath: string): unknown {
   const abs = resolve(filePath);
   let raw: string;
@@ -109,13 +111,13 @@ function loadJson(filePath: string): unknown {
     raw = readFileSync(abs, "utf8");
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
-    stderr(`Error: cannot read file "${abs}": ${msg}`);
+    process.stderr.write(`Error: cannot read file "${abs}": ${msg}\n`);
     process.exit(2);
   }
   try {
     return JSON.parse(raw);
   } catch {
-    stderr(`Error: "${abs}" is not valid JSON.`);
+    process.stderr.write(`Error: "${abs}" is not valid JSON.\n`);
     process.exit(2);
   }
 }
@@ -123,15 +125,16 @@ function loadJson(filePath: string): unknown {
 function run(): void {
   const opts = parseArgs(process.argv);
   const data = loadJson(opts.filePath);
+  const record = data as Record<string, unknown>;
 
-  let result: ReturnType<typeof validateJournalDeCouple>;
+  let result: AnyValidationResult;
 
   if (opts.section === "metadata") {
-    result = validateMetadata((data as Record<string, unknown>)?.metadata ?? data);
+    result = validateMetadata(record["metadata"] ?? data);
   } else if (opts.section === "timeline") {
-    result = validateTimeline((data as Record<string, unknown>)?.timeline ?? data);
+    result = validateTimeline(record["timeline"] ?? data);
   } else if (opts.section === "preferences") {
-    result = validatePreferences((data as Record<string, unknown>)?.preferences ?? data);
+    result = validatePreferences(record["preferences"] ?? data);
   } else {
     result = validateJournalDeCouple(data);
   }
@@ -165,16 +168,15 @@ function run(): void {
     process.exit(result.ok ? 0 : 1);
   }
 
-  // Human-readable output
   const target = opts.section ? `section "${opts.section}"` : "full journal";
   if (result.ok) {
     console.log(`✓  Valid — ${target} conforms to ${SCHEMA_VERSION}`);
     process.exit(0);
   } else {
-    console.error(`✗  Invalid — ${target} has ${result.errors.length} error(s):\n`);
+    process.stderr.write(`✗  Invalid — ${target} has ${result.errors.length} error(s):\n\n`);
     for (const err of result.errors) {
       const path = err.path.length > 0 ? err.path.join(".") : "(root)";
-      console.error(`   [${path}] ${err.message}`);
+      process.stderr.write(`   [${path}] ${err.message}\n`);
     }
     process.exit(1);
   }
