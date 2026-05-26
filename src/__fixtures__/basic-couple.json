@@ -1,0 +1,34 @@
+{
+  "metadata": {
+    "journalId": "aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa",
+    "coupleId": "bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb",
+    "partner1Id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+    "partner2Id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+    "anniversaryDate": "2022-03-14",
+    "createdAt": "2022-03-14T10:00:00Z",
+    "updatedAt": "2024-12-01T18:30:00Z"
+  },
+  "timeline": {
+    "events": [
+      {
+        "id": "eeeeeeee-eeee-eeee-eeee-eeeeeeeeeeee",
+        "kind": "memory",
+        "title": "Premier rendez-vous",
+        "description": "On s'est rencontrés au café de la Paix.",
+        "occurredAt": "2022-01-15T19:00:00Z",
+        "mood": "joyful",
+        "tags": ["première fois", "café"],
+        "authorId": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+        "createdAt": "2022-01-15T22:00:00Z",
+        "updatedAt": "2022-01-15T22:00:00Z"
+      }
+    ]
+  },
+  "preferences": {
+    "language": "fr",
+    "notificationsEnabled": true,
+    "autoBackupEnabled": true,
+    "goals": [],
+    "wishList": []
+  }
+}

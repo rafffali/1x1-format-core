@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "journalId": "11111111-2222-3333-4444-555555555555",
+    "coupleId": "66666666-7777-8888-9999-000000000000",
+    "partner1Id": "aaaaaaaa-0000-0000-0000-000000000001",
+    "partner2Id": "aaaaaaaa-0000-0000-0000-000000000002",
+    "anniversaryDate": "2019-09-21",
+    "createdAt": "2019-09-21T00:00:00Z",
+    "updatedAt": "2025-09-21T12:00:00Z",
+    "publicKeys": [
+      {
+        "keyId": "ffffffff-ffff-ffff-ffff-ffffffffffff",
+        "algorithm": "ECDH-P256",
+        "publicKeyBase64": "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE",
+        "createdAt": "2024-01-01T00:00:00Z",
+        "expiresAt": "2026-01-01T00:00:00Z"
+      }
+    ]
+  },
+  "timeline": {
+    "events": [
+      {
+        "id": "10000000-0000-0000-0000-000000000001",
+        "kind": "milestone",
+        "title": "5ème anniversaire",
+        "description": "Cinq ans d'amour et de complicité.",
+        "occurredAt": "2024-09-21T20:00:00Z",
+        "location": {
+          "name": "Restaurant Le Cinq, Paris",
+          "lat": 48.8714,
+          "lng": 2.3044
+        },
+        "mood": "tender",
+        "tags": ["anniversaire", "5ans", "restaurant"],
+        "authorId": "aaaaaaaa-0000-0000-0000-000000000001",
+        "createdAt": "2024-09-21T23:00:00Z",
+        "updatedAt": "2024-09-22T08:00:00Z"
+      },
+      {
+        "id": "10000000-0000-0000-0000-000000000002",
+        "kind": "trip",
+        "title": "Voyage à Venise",
+        "description": "Notre voyage romantique en Italie pour fêter nos 5 ans.",
+        "occurredAt": "2024-09-23T09:00:00Z",
+        "location": {
+          "name": "Venise, Italie",
+          "lat": 45.4408,
+          "lng": 12.3155
+        },
+        "mood": "joyful",
+        "tags": ["voyage", "italie", "venise"],
+        "authorId": "aaaaaaaa-0000-0000-0000-000000000002",
+        "createdAt": "2024-09-23T22:00:00Z",
+        "updatedAt": "2024-09-23T22:00:00Z"
+      }
+    ]
+  },
+  "preferences": {
+    "theme": {
+      "id": "a0000001-0000-0000-0000-000000000001",
+      "name": "Autumn Gold",
+      "primaryColor": "#D4A017",
+      "accentColor": "#8B4513"
+    },
+    "language": "fr",
+    "notificationsEnabled": true,
+    "autoBackupEnabled": true,
+    "goals": [
+      {
+        "id": "a0000002-0000-0000-0000-000000000001",
+        "title": "Voyager au Japon ensemble",
+        "description": "Découvrir Tokyo, Kyoto et les temples.",
+        "targetDate": "2026-03-01",
+        "status": "active",
+        "createdAt": "2024-01-01T00:00:00Z"
+      }
+    ],
+    "wishList": []
+  }
+}

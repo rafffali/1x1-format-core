@@ -1,0 +1,13 @@
+{
+  "metadata": {
+    "journalId": "not-a-uuid",
+    "coupleId": "also-not-a-uuid",
+    "partner1Id": "cccccccc-cccc-cccc-cccc-cccccccccccc",
+    "partner2Id": "dddddddd-dddd-dddd-dddd-dddddddddddd",
+    "anniversaryDate": "14/03/2022",
+    "createdAt": "not-a-date",
+    "updatedAt": "2024-12-01T18:30:00Z"
+  },
+  "timeline": {},
+  "preferences": {}
+}
